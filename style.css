@@ -343,33 +343,92 @@ footer a {
 
 /* ─── Print ─── */
 @media print {
-  @page { margin: 16mm 14mm; }
+  @page { margin: 12mm 12mm; size: A4; }
 
-  body { background: white; font-size: 12.5px; }
+  html, body {
+    background: white !important;
+    color: #111 !important;
+    font-size: 11px;
+    line-height: 1.45;
+  }
 
   header {
     background: #1a1a2e !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
-    padding: 24px 0 20px;
+    padding: 16px 0 12px;
+  }
+
+  header h1 { font-size: 1.45rem; }
+  .headline {
+    font-size: 0.8rem;
+    margin-top: 2px;
+    color: rgba(255,255,255,0.88);
+  }
+  .contact-row,
+  .contact-row a,
+  .contact-row span {
+    color: rgba(255,255,255,0.9) !important;
   }
 
   .header-actions { display: none; }
   .avatar { display: none; }
 
-  main.container { padding: 20px 0 0; }
+  .container { max-width: none; padding: 0; }
+  main.container { padding: 14px 0 0; }
 
-  section { margin-bottom: 28px; }
+  section { margin-bottom: 14px; }
 
-  .job { page-break-inside: avoid; }
+  /* Letter-spacing makes pdftotext split "SUMMARY" into "S U M M A R Y". */
+  h2, .subsection-label {
+    letter-spacing: 0;
+    margin-bottom: 8px;
+    padding-bottom: 4px;
+  }
 
+  h2 { break-after: avoid; page-break-after: avoid; }
+
+  /* Single column. CSS Grid plus page-break-inside:avoid clips content
+     that follows a grid when Chromium fragments the page. */
+  .two-col {
+    display: block;
+    margin-bottom: 14px;
+  }
+
+  .job {
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+    break-inside: auto;
+    page-break-inside: auto;
+  }
+
+  .job-header { margin-bottom: 4px; }
+  .job-intro { margin-bottom: 6px; font-size: 0.86rem; }
+  .subsection-label { margin-top: 8px; }
+
+  ul li { margin-bottom: 3px; font-size: 0.86rem; }
+
+  .edu-item, .cert-item {
+    margin-bottom: 8px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .tags { gap: 4px; }
   .tags span {
     background: #eef2ff !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
+    padding: 2px 8px;
+    font-size: 0.72rem;
   }
 
+  .lang-row { gap: 20px; }
+  .languages-section { margin-bottom: 0; }
+
   footer { display: none; }
+
+  a { color: inherit !important; text-decoration: none !important; }
 }
 
 /* ─── Responsive ─── */
